@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: deadlands-survival
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: NODE_VERSION
+        value: 22
+      # GitHub 로그인을 쓰려면 아래 두 개를 Render 대시보드에서 직접 입력하세요
+      # - key: GITHUB_CLIENT_ID
+      #   sync: false
+      # - key: GITHUB_CLIENT_SECRET
+      #   sync: false
